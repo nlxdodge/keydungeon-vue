@@ -102,7 +102,7 @@ function changePage(page: number) {
     margin: 25px;
 
     .password {
-      flex: 1 1 300px;
+      flex: 0 1 300px;
       min-width: 250px;
       max-width: 450px;
     }
