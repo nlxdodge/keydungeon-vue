@@ -13,7 +13,7 @@
           <PasswordLine :password="password" />
         </div>
       </div>
-      <p v-if="store.passwords.length === 0">No passwords found.</p>
+      <p v-if="store.passwords.length === 0" class="empty-state">No passwords found.</p>
       <div v-if="totalPages > 1" class="pagination">
         <span class="pagination__label pagination__label--wide">
           {{ store.page }} | {{ totalPages }}
@@ -95,22 +95,22 @@ function changePage(page: number) {
   }
 
   .passwords {
-    display: grid;
-    margin: 25px;
-    grid-template-columns: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 25px;
+    margin: 25px;
 
-    @include media('>tablet', '<desktop') {
-      grid-template-columns: repeat(2, 1fr);
+    .password {
+      flex: 1 1 300px;
+      min-width: 250px;
+      max-width: 450px;
     }
+  }
 
-    @include media('>desktop', '<desktop-xl') {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    @include media('>desktop-xl') {
-      grid-template-columns: repeat(5, 1fr);
-    }
+  .empty-state {
+    margin: 25px;
+    text-align: center;
   }
 
   .pagination {
